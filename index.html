@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartPDS — Smart Public Distribution System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+<div class="login-shell">
+  <section class="login-hero">
+    <div class="logo-mark">SP</div>
+    <div class="eyebrow">SMART PUBLIC DISTRIBUTION SYSTEM</div>
+    <h1>Transparent ration distribution.<br><span>Smarter for every family.</span></h1>
+    <p>One digital platform for beneficiaries, Fair Price Shops and administrators.</p>
+    <div class="feature-pills">
+      <span>✓ Quota tracking</span><span>✓ Stock monitoring</span><span>✓ Verified distribution</span><span>✓ Digital receipts</span>
+    </div>
+  </section>
+  <section class="login-card">
+    <div class="login-head"><div class="mini-logo">🌾</div><div><h2>Welcome to SmartPDS</h2><p>Sign in to continue</p></div></div>
+    <div class="demo-accounts">
+      <b>Demo accounts</b>
+      <button onclick="fillLogin('admin','admin123')">Admin</button>
+      <button onclick="fillLogin('dealer','dealer123')">FPS Dealer</button>
+      <button onclick="fillLogin('beneficiary','beneficiary123')">Beneficiary</button>
+    </div>
+    <form id="loginForm">
+      <label>Username</label><input id="username" required placeholder="Enter username">
+      <label>Password</label><input id="password" type="password" required placeholder="Enter password">
+      <button class="btn primary wide" type="submit">Sign in securely →</button>
+      <div id="loginMsg" class="message hidden"></div>
+    </form>
+    <p class="login-note">Prototype environment • No real Aadhaar/biometric connection</p>
+  </section>
+</div>
+<script>
+function fillLogin(u,p){document.getElementById('username').value=u;document.getElementById('password').value=p}
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault(); const fd=new FormData(e.target);
+ const r=await fetch('api/login.php',{method:'POST',body:fd}); const d=await r.json();
+ const m=document.getElementById('loginMsg'); m.textContent=d.message||'Login failed'; m.className='message '+(d.success?'success':'error');
+ if(d.success){localStorage.setItem('smartpds_user',JSON.stringify(d.user));location.href='dashboard.html'}
+});
+</script>
+</body></html>
